@@ -45,7 +45,13 @@ The ingestor reconciles all sources into a structured `Referencias/SPECS_SUMMARY
 
 ```text
 clientspecs-to-video/
-├── .agents/skills/                     # Pipeline-specific AI agent skills
+├── .agents/
+│   ├── agents/                         # Modular multi-agent definitions
+│   │   ├── spec-ingestor.md
+│   │   ├── prompt-architect.md
+│   │   ├── template-pipeline-builder.md
+│   │   └── qa-privacy-auditor.md
+│   └── skills/                         # Pipeline-specific AI agent skills
 │   ├── asset-reference-sheet-generator/
 │   ├── clientspecs-ingestor/
 │   ├── davinci-resolve-cli/
@@ -63,6 +69,7 @@ clientspecs-to-video/
 ├── series_manifest.example.json        # Example multi-episode manifest
 ├── SPECS_SUMMARY.example.md            # Example consolidated spec summary
 ├── .gitignore                          # Excludes Referencias/, Assets/, Audio/, Footage/, Exports/
+├── AGENTS.md                           # Multi-agent orchestration guide
 └── README.md
 ```
 
@@ -101,6 +108,16 @@ python scripts/stitch_reference_sheet.py --test
 # Stitch 4 plates into a 2x2 4K reference sheet
 python scripts/stitch_reference_sheet.py -i plate1.png plate2.png plate3.png plate4.png -l "01 FRONT" "02 MACRO" "03 ZENITH" "04 WIDE" -o Assets/ReferenceSheets/Master_4K.png
 ```
+
+---
+
+## Agent Architecture
+
+See [`AGENTS.md`](AGENTS.md) for the full orchestration contract across the 4 modular agents in `.agents/agents/`:
+1. **`spec-ingestor`** — Ingests `Referencias/` (PDF, TXT, local Whisper `.ogg` transcripts, images) -> `Referencias/SPECS_SUMMARY.md` + `series_manifest.json`.
+2. **`prompt-architect`** — Generates identity-locked reference sheet, `0.0s`/`5.0s` keyframe, and video/SFX prompts.
+3. **`template-pipeline-builder`** — Stitches 4K reference grids, scaffolds `Exports/Ep*/pipeline_spec.json`, and drives DaVinci Resolve / Fusion.
+4. **`qa-privacy-auditor`** — Runs script checks and audits `git status` / `git grep` to prevent client PII or media leaks.
 
 ---
 
