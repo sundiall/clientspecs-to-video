@@ -1,0 +1,112 @@
+{
+	Tools = ordered() {
+		BookPageInsert_Template = GroupOperator {
+			Inputs = ordered() {
+				Input1 = InstanceInput {
+					SourceOp = "BaseVideo_MediaIn",
+					Source = "Clip",
+					Name = "Base Video Plate",
+				},
+				Input2 = InstanceInput {
+					SourceOp = "FreezeFrame_MediaIn",
+					Source = "Clip",
+					Name = "Episode Freeze Frame",
+				},
+				Input3 = InstanceInput {
+					SourceOp = "ChapterTitle_Text",
+					Source = "StyledText",
+					Name = "Chapter Title",
+				},
+			},
+			Outputs = ordered() {
+				MainOutput1 = InstanceOutput {
+					SourceOp = "Master_Composite_Merge",
+					Source = "Output",
+				}
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				BaseVideo_MediaIn = MediaIn {
+					Inputs = {
+						GlobalIn = Input { Value = 0, },
+						GlobalOut = Input { Value = 149, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 0, 0 } },
+				},
+				FreezeFrame_MediaIn = MediaIn {
+					Inputs = {
+						GlobalIn = Input { Value = 0, },
+						GlobalOut = Input { Value = 149, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 200, -100 } },
+				},
+				ChapterTitle_Text = TextPlus {
+					Inputs = {
+						Width = Input { Value = 2160, },
+						Height = Input { Value = 3840, },
+						["Transform3DOp.Translate.Z"] = Input { Value = 0, },
+						StyledText = Input { Value = "Chapter 1: Episode Title", },
+						Font = Input { Value = "Cinzel", },
+						Style = Input { Value = "Bold", },
+						Size = Input { Value = 0.045, },
+						VerticalJustificationNew = Input { Value = 3, },
+						HorizontalJustificationNew = Input { Value = 3, },
+						Red1 = Input { Value = 0.85, },
+						Green1 = Input { Value = 0.70, },
+						Blue1 = Input { Value = 0.35, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 200, -50 } },
+				},
+				PlanarTracker_Page = PlanarTracker {
+					Inputs = {
+						Input = Input {
+							SourceOp = "BaseVideo_MediaIn",
+							Source = "Output",
+						},
+						TrackerType = Input { Value = 1, },
+						MotionType = Input { Value = 3, },
+						ReferenceTime = Input { Value = 100, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 0, 100 } },
+				},
+				CornerPin_Warp = CornerPin {
+					Inputs = {
+						Input = Input {
+							SourceOp = "FreezeFrame_MediaIn",
+							Source = "Output",
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 200, 50 } },
+				},
+				PaperTexture_ColorCorrect = ColorCorrector {
+					Inputs = {
+						Input = Input {
+							SourceOp = "CornerPin_Warp",
+							Source = "Output",
+						},
+						MasterSaturation = Input { Value = 0.9, },
+						MasterGamma = Input { Value = 0.95, },
+						MasterGain = Input { Value = 0.92, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 200, 100 } },
+				},
+				Master_Composite_Merge = Merge {
+					Inputs = {
+						Background = Input {
+							SourceOp = "BaseVideo_MediaIn",
+							Source = "Output",
+						},
+						Foreground = Input {
+							SourceOp = "PaperTexture_ColorCorrect",
+							Source = "Output",
+						},
+						ApplyMode = Input { Value = "Multiply", },
+						PerformDepthMerge = Input { Value = 0, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 0, 200 } },
+				},
+			},
+		}
+	},
+	ActiveTool = "BookPageInsert_Template"
+}

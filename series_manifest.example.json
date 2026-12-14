@@ -1,0 +1,23 @@
+[
+  {
+    "episode": 1,
+    "title": "The Departure",
+    "chapter_label": "Chapter 1: The Departure",
+    "intro_freeze_frame": "Footage/Episodes/ep1_freeze_frame.png",
+    "outro_final_line": "And the journey began."
+  },
+  {
+    "episode": 2,
+    "title": "The Clue",
+    "chapter_label": "Chapter 2: The Clue",
+    "intro_freeze_frame": "Footage/Episodes/ep2_freeze_frame.png",
+    "outro_final_line": "And the journey continued."
+  },
+  {
+    "episode": 3,
+    "title": "The Reunion",
+    "chapter_label": "Chapter 3: The Reunion",
+    "intro_freeze_frame": "Footage/Episodes/ep3_freeze_frame.png",
+    "outro_final_line": "And they traveled happily ever after."
+  }
+]

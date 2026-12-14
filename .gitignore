@@ -1,0 +1,41 @@
+# Client Inputs, Multi-Format Data Lake & Personal Data
+Referencias/
+Assets/
+Audio/
+Footage/
+Exports/
+series_manifest.json
+
+# External / Cloned Skill Repositories
+gemini-skills/
+
+# Non-Video-Pipeline Skills
+.agents/skills/banner-design/
+.agents/skills/brand/
+.agents/skills/design/
+.agents/skills/design-system/
+.agents/skills/slides/
+.agents/skills/ui-styling/
+.agents/skills/ui-ux-pro-max/
+
+# Secrets & Credentials
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+token.json
+
+# Python & Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+
+# OS & IDE Artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
