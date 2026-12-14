@@ -14,12 +14,14 @@ flowchart LR
     D --> E["DaVinci Resolve & Fusion<br/>(Planar Track, Corner Pin, 4K 9:16 Render)"]
 ```
 
-### 1. Multi-Format Client Data Lake
-Real-world client briefs rarely arrive as clean JSON. This workflow ingests a local, gitignored data lake (`Referencias/` and `Assets/`) combining:
+### 1. Multi-Format Client Data Lake & Spec Ingestion
+Real-world client briefs rarely arrive as clean JSON. This workflow uses [`clientspecs-ingestor`](.agents/skills/clientspecs-ingestor/SKILL.md) to ingest a local, gitignored data lake (`Referencias/` and `Assets/`) combining:
 - **Scripts & Storyboards (`.pdf`)** — narrative structure, episode breakdowns, dialogue, and pacing.
 - **Feedback & Chat Logs (`.txt`)** — client revisions, scene notes, and producer direction.
-- **Voice-Note Instructions (`.ogg` / audio)** — spoken client/director feedback processed by multimodal agents to extract creative adjustments, timing cues, and tone changes.
+- **Voice-Note Instructions (`.ogg` / audio)** — spoken client/director feedback transcribed **locally using Whisper** (e.g., via [LocalModelsGUI](https://github.com/) or `faster-whisper`) to keep client audio offline, or inspected multimodally to extract creative adjustments, timing cues, and tone changes.
 - **Visual References & Brand Assets (`.jpeg`, `.png`, `.webp`, `.xcf`)** — location photos, moodboards, and official brand logos.
+
+The ingestor reconciles all sources into a structured `Referencias/SPECS_SUMMARY.md` (see [`SPECS_SUMMARY.example.md`](SPECS_SUMMARY.example.md)) and `series_manifest.json`.
 
 ### 2. Reference Sheet Creation & Stitching
 - **Prompting Standards**: Uses [`asset-reference-sheet-generator`](.agents/skills/asset-reference-sheet-generator/SKILL.md) and [`nano-banana-pro`](.agents/skills/nano-banana-pro/SKILL.md) to produce 2x2 multi-panel, identity-locked character, prop, and environment reference sheets.
@@ -45,6 +47,7 @@ Real-world client briefs rarely arrive as clean JSON. This workflow ingests a lo
 clientspecs-to-video/
 ├── .agents/skills/                     # Pipeline-specific AI agent skills
 │   ├── asset-reference-sheet-generator/
+│   ├── clientspecs-ingestor/
 │   ├── davinci-resolve-cli/
 │   ├── flux-prompt-writing/
 │   ├── gemini-omni-flash-api/
@@ -58,6 +61,7 @@ clientspecs-to-video/
 │   ├── render_series_intro_outro.py    # Episode spec & DaVinci harness
 │   └── stitch_reference_sheet.py       # 4K multi-panel reference grid stitcher
 ├── series_manifest.example.json        # Example multi-episode manifest
+├── SPECS_SUMMARY.example.md            # Example consolidated spec summary
 ├── .gitignore                          # Excludes Referencias/, Assets/, Audio/, Footage/, Exports/
 └── README.md
 ```
@@ -104,6 +108,7 @@ python scripts/stitch_reference_sheet.py -i plate1.png plate2.png plate3.png pla
 
 | Skill | Purpose |
 | :--- | :--- |
+| `clientspecs-ingestor` | Multi-format datalake ingestion (PDF, TXT, local Whisper audio, images) -> `SPECS_SUMMARY.md` |
 | `asset-reference-sheet-generator` | Multi-panel character, prop, and location reference sheet prompts |
 | `nano-banana-pro` | Structured XML prompting for Gemini 3 Pro Image / Nano Banana Pro |
 | `storyboard-keyframe-photograms` | Single-canvas `0.0s` / `5.0s` keyframe photogram rules |
